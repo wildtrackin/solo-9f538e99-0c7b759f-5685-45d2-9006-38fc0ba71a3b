@@ -1,0 +1,2 @@
+# 本项目仅使用 Python 3.11 标准库，无第三方 Python 依赖。
+# Coq 核验依赖系统包 coqc（Docker 镜像内通过 apt 安装；本地可选）。

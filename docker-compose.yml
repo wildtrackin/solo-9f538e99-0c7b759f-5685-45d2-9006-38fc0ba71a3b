@@ -1,0 +1,26 @@
+# 异或馈线立方体工作台 —— 一键启动：docker compose up --build
+services:
+  web:
+    build: .
+    image: xor-feeder-workbench:latest
+    container_name: xor-feeder
+    ports:
+      - "8080:8080"
+    volumes:
+      # 仅持久化状态与证明文本；coqc 工作产物保留在镜像内 /opt/coq-work
+      - xf-data:/data
+      - xf-proofs:/proofs
+    mem_limit: 384m
+    mem_reservation: 128m
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python3", "-c",
+             "import urllib.request,json;json.load(urllib.request.urlopen('http://127.0.0.1:8080/api/health'))"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  xf-data:
+  xf-proofs:

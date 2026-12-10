@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+data/*
+proofs/*
+!data/.gitkeep
+!proofs/.gitkeep
+*.vo
+*.vos
+*.vok
+*.glob
+*.aux
+.*.d
